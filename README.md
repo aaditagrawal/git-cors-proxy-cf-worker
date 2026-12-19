@@ -23,6 +23,8 @@ https://worker.dev/https://github.com/user/repo.git/info/refs
 https://worker.dev/github.com/user/repo.git/info/refs
 ```
 
+Use an HTTP or HTTPS URL with a host, or omit the scheme for HTTPS. A port is optional in either form. The Worker returns 400 for an empty host, a malformed HTTP prefix, or another scheme such as `ssh://`.
+
 ## Deploy
 
 ```bash
@@ -37,6 +39,12 @@ bun run deploy
 bun run dev
 # runs at http://localhost:8787
 ```
+
+## Verify changes
+
+After `bun install --frozen-lockfile`, run `bun test` for the Worker with a stubbed upstream and `bun run verify` for the bounded [TLA-ts](https://tla-ts.com/) check.
+
+[The model](src/proxy.tla.ts) calls the same target and CORS helpers as the Worker. It checks one independent input per trace: 30 Git URLs (5 scheme forms × 3 hosts × 2 paths), 7 invalid inputs and 3 preflight header lists. It checks the destination, explicit method list, allowed headers and wildcard origin and exposure. The asynchronous handler, URL parser and network are outside the model.
 
 ## Usage with isomorphic-git
 

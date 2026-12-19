@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "bun test",
+    "verify": "bun x tla@0.0.22 -frame -noTE -strictThrows -continue src/proxy.tla.ts",
     "dev": "wrangler dev",
     "dev:portless": "portless run",
     "deploy": "wrangler deploy",

@@ -67,6 +67,9 @@ jobs:
       - name: Regression tests
         run: bun test
 
+      - name: Check proxy invariants
+        run: bun run verify
+
   ci-ok:
     name: CI OK
     if: always()
