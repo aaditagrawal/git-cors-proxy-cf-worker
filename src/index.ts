@@ -17,9 +17,7 @@ export default {
       });
     }
 
-    try {
-      new URL(target);
-    } catch {
+    if (!URL.canParse(target)) {
       return new Response("Invalid target URL", {
         status: 400,
         headers: corsHeaders(),
